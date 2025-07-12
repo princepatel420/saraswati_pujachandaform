@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saraswati Puja Chanda</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Saraswati Puja Chanda Form</h1>
+
+  <form id="chandaForm">
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="text" name="date" placeholder="Date" required />
+    <input type="number" name="amount" placeholder="Amount(₹)" required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Contribution list</h2>
+  <div id="totalDisplay"><strong>Total amount:</strong> ₹0</div>
+
+  <table id="chandaList">
+    <thead>
+      <tr>
+        <th>Contributor's name</th>
+        <th>Date</th>
+        <th>Amount(₹)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
