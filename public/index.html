@@ -2,34 +2,179 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Saraswati Puja Chanda</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Saraswati Puja</title>
+  <style>
+    /* Body Background with Animated Flowers */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: sans-serif;
+      background: linear-gradient(to right, #4fd284, #e87c34, purple);
+    }
+
+    /* Navigation Bar */
+nav {
+    background: #333;
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Hover + Active link */
+nav ul li a:hover {
+    background: #ff6600;
+    color: white;
+}
+
+nav ul li a.active {
+    background: #ff6600;
+}
+
+    /* Falling Flowers Animation */
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* Welcome Box */
+    .welcome-container {
+      max-width: 700px;
+      margin: 80px auto;
+      padding: 20px;
+      border: 3px solid #ce1f82;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Animated Heading */
+    .welcome-container h1 {
+      font-size: 32px;
+      animation: colorChange 4s infinite alternate;
+    }
+
+    @keyframes colorChange {
+      0% { color: #d50000; }
+      25% { color: #4a148c; }
+      50% { color: #1b5e20; }
+      75% { color: #0d47a1; }
+      100% { color: #e65100; }
+    }
+
+    /* Animated Image */
+    .welcome-container img {
+      border-radius: 15px;
+      animation: bounce 3s infinite ease-in-out, glow 2s infinite alternate;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #ff4081; }
+      to { box-shadow: 0 0 30px #ff80ab; }
+    }
+
+    /* Paragraph */
+    .welcome-container p {
+      font-size: 18px;
+      color: #1d1d0c;
+    }
+
+  </style>
+
+  <script>    if(localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "login.html";  // Not logged in → redirect to login
+  }
+</script>
+<script>
+function logout() {
+  let confirmLogout = confirm("Are you sure you want to logout?");
+
+    if (confirmLogout) {
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+}
+</script>
+
 </head>
 <body>
-  <h1>Saraswati Puja Chanda Form</h1>
+  
+  <!-- ✅ Navbar Start -->
+ <nav>
+        <ul>
+          <li><a href="index.html" class="active">🏠Home</a></li>
+            <li><a href="form.html">📄ChandaForm</a></li>
+            <li><a href="member.html">👥 Members</a></li>  
+             <li><a href="#" onclick="logout()">🚪 Logout</a></li>
 
-  <form id="chandaForm">
-    <input type="text" name="name" placeholder="Name" required />
-    <input type="text" name="date" placeholder="Date" required />
-    <input type="number" name="amount" placeholder="Amount(₹)" required />
-    <button type="submit">Submit</button>
-  </form>
+        </ul>
+    </nav>
+  <!-- ✅ Navbar End -->
 
-  <h2>Contribution list</h2>
-  <div id="totalDisplay"><strong>Total amount:</strong> ₹0</div>
 
-  <table id="chandaList">
-    <thead>
-      <tr>
-        <th>Contributor's name</th>
-        <th>Date</th>
-        <th>Amount(₹)</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+  <!-- Falling Flowers -->
+  <script>
+    function createFlowers() {
+      for (let i = 0; i < 20; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * window.innerWidth + "px";
+        flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+        flower.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(flower);
+      }
+    }
+    createFlowers();
+  </script>
 
-  <script src="script.js"></script>
+  <!-- Welcome Box -->
+  <div class="welcome-container">
+    <img src="image/prince.jpg" height="300" width="400">
+    <h1>🙏🌸 Welcome to Saraswati Puja 🌸🙏</h1>
+    <p><strong>🫵 Thank you for joining us to support the Chanda collection for Saraswati Puja at Manohar Chowk (Bansdih).</strong></p>
+  </div>
+
 </body>
 </html>

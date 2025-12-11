@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Committee Members</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+     
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      text-align: left;
+        animation: bgChange 10s infinite alternate;
+}
+
+@keyframes bgChange {
+  0%   { background: #e78185; }
+  25%  { background: #e9b4a5; }
+  50%  { background: #9d84d8; }
+  75%  { background: #ee82cf; }
+  100% { background: #6fe89b; }
+}
+    /* Navigation Bar */
+nav {
+    background: #333;
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Hover + Active link */
+nav ul li a:hover {
+    background: #ff6600;
+    color: white;
+}
+
+nav ul li a.active {
+    background: #ff6600;
+}
+    h1 {
+      margin: 20px 0;
+      font-size: 2.5rem;
+      animation: colorChange 4s infinite alternate;
+      text-shadow: 2px 2px 6px #ffffff;
+    }
+       @keyframes colorChange {
+      0% { color: #d50000; }
+      25% { color: #4a148c; }
+      50% { color: #1b5e20; }
+      75% { color: #0d47a1; }
+      
+    }
+
+    
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px gold; }
+      to { box-shadow: 0 0 30px #000000; }
+    }
+    
+
+    .carousel {
+      width: 300px;
+      height: 300px;
+      margin: 80px auto;
+      perspective: 1200px;
+      cursor: grab;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(0deg);
+      transition: transform 0.2s linear;
+    }
+
+    .cube img {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Cube faces */
+    .front  { transform: rotateY(0deg) translateZ(150px); }
+    .back   { transform: rotateY(180deg) translateZ(150px); }
+    .right  { transform: rotateY(90deg) translateZ(150px); }
+    .left   { transform: rotateY(-90deg) translateZ(150px); }
+    .top    { transform: rotateX(90deg) translateZ(150px); }
+    .bottom { transform: rotateX(-90deg) translateZ(150px); }
+  </style>
+</head>
+<body>
+ <nav>
+        <ul>
+           <li><a href="index.html">🏠Home</a></li>
+            <li><a href="form.html">📄ChandaForm</a></li>
+            <li><a href="member.html" class="active">👥 Members</a></li>
+            
+        </ul>
+    </nav>
+
+  <h1>👉 Committee Members:-</h1>
+
+  <div class="carousel" id="carousel">
+    <div class="cube" id="cube">
+      <img src="image/pk singh.jpg" class="front"  title="Prince Singh (Chairman👨‍💻)">
+      <img src="image/rohan.jpg"     class="back"   title="Rohan Singh (Organizer)">
+      <img src="image/rohit.jpg"     class="right"  title="Rohit Singh (Secretary🧑‍💼)">
+      <img src="image/shani.jpg"     class="left"   title="Shani Swaraj (Administrator👨‍💼)">
+      <img src="image/vikash.jpg"    class="top"    title="Vikash Singh (Manager🙎‍♂️)">
+      <img src="image/bittu.jpg"     class="bottom" title="Bittu Singh (Account Manager🙎‍♂️)">
+    </div>
+  </div>
+
+  <script>
+    const cube = document.getElementById("cube");
+    const carousel = document.getElementById("carousel");
+
+    let rotateX = -20, rotateY = 0;
+    let autoSpin = true;
+    let isDragging = false;
+    let startX, startY;
+
+    // auto spin function
+    function spin() {
+      if (autoSpin && !isDragging) {
+        rotateY += 0.5; // speed of spin
+        cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      }
+      requestAnimationFrame(spin);
+    }
+    spin();
+
+    // drag start
+    carousel.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      autoSpin = false; 
+      startX = e.clientX;
+      startY = e.clientY;
+      carousel.style.cursor = "grabbing";
+    });
+
+    // drag move
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      let dx = e.clientX - startX;
+      let dy = e.clientY - startY;
+
+      rotateY += dx * 0.3;
+      rotateX -= dy * 0.3;
+
+      cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    // drag end
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+      autoSpin = true;
+      carousel.style.cursor = "grab";
+    });
+  </script>
+</body>
+</html>

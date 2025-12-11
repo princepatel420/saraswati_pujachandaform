@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saraswati Puja Chanda</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+      body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #36f2ef 0%, #c15835 100%);
+      
+      justify-content: space-between;
+      align-items: center;
+   
+      min-height: 100vh;
+    }
+    
+
+    h1 {
+      text-align: center;
+      color: darkred;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px red; }
+      to { text-shadow: 0 0 20px yellow; }
+    }
+
+    /* Navigation Bar */
+nav {
+    background: #333;
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Hover + Active link */
+nav ul li a:hover {
+    background: #ff6600;
+    color: white;
+}
+
+nav ul li a.active {
+    background: #ff6600;
+}
+
+    /* ✅ Form Styling */
+    #chandaForm {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #chandaForm input {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.6);
+      transition: all 0.3s ease;
+    }
+
+    #chandaForm input:focus {
+      background: white;
+      box-shadow: 0 0 10px #ff9800;
+      transform: scale(1.05);
+    }
+
+    #chandaForm button {
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #ff9800, #ff5722);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #chandaForm button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #ff5722, #e91e63);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+#chandaForm select {
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+#chandaForm select:focus {
+  background: white;
+  box-shadow: 0 0 10px #ff9800;
+  transform: scale(1.05);
+}
+
+    /* ✅ Contribution Table */
+    table {
+      width: 80%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #ff9800;
+      color: rgb(13, 2, 2);
+    }
+
+    tr:hover {
+      background: #fff3e0;
+    }
+
+    #totalDisplay {
+      margin: 15px auto;
+      font-size: 20px;
+      font-weight: bold;
+      color: darkgreen;
+       animation: colorChange 4s infinite alternate;
+    }
+
+    @keyframes colorChange {
+      
+      50% {  color: red; }
+      100% {  color: darkgreen; }
+    }
+      /* 🌟 Sparkle Effect */
+  .sparkle {
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 8px;
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 10px yellow, 0 0 20px orange;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+  }
+      /* 🌸 Flower Effect */
+    .flower {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: fall 4s linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  </style>
+
+
+</head>
+<body>
+
+  <!-- ✅ Navbar Start -->
+ <nav>
+        <ul>
+            <li><a href="index.html">🏠Home</a></li>
+            <li><a href="form.html" class="active">📄ChandaForm</a></li>
+            <li><a href="member.html">👥 Members</a></li>
+            
+        </ul>
+    </nav>
+  <!-- ✅ Navbar End -->
+
+ 
+  <h1>⭐⭐⭐Saraswati Puja Chanda Form, Manohar Chowk (Bansdih)⭐⭐⭐</h1>
+
+ 
+  <div class="center-container">
+  <form id="chandaForm">
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="text" name="date" placeholder="Date" required />
+    <input type="number" name="amount" placeholder="Amount(₹)" required />
+    <select name="paymentMode" id="paymentMode" required onchange="toggleQR()">
+  <option value="">Select Payment Mode</option>
+  <option value="Cash">Cash</option>
+  <option value="Online">Online</option>
+</select>
+
+    <button type="submit">✨ Submit Contribution ✨</button>
+  </form>
+
+  <div id="qrBox" style="
+  display:none; 
+  margin-top:15px; 
+  text-align:center;
+  animation: fadeIn 0.5s ease;
+">
+  <h3>📲 Scan & Pay</h3>
+  <img src="image/payment.jpg" width="220" style="
+    border:5px solid white; 
+    border-radius:15px; 
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+  ">
+</div>
+
+  <h2>📝 Contribution List</h2>
+  <div id="totalDisplay"><strong>Total amount:</strong> ₹0</div>
+
+  
+  <table id="chandaList">
+    <thead>
+      <tr>
+        <th>Contributor's Name 🤵</th>
+        <th>Date 📅</th>
+        <th>Amount 💰</th>
+        <th>Payment 💳 </th>
+        <th>Actions ❌</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+
+
+  <!-- ✅ Toggle Menu JS -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+      // 🌟 Function to create sparkles
+  function createSparkles() {
+    for (let i = 0; i < 20; i++) {  // 20 sparkles ek saath
+      let sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+
+      // random position & size
+      sparkle.style.left = Math.random() * window.innerWidth + "px";
+      sparkle.style.width = sparkle.style.height = Math.random() * 6 + 4 + "px";
+      sparkle.style.background = ["gold", "yellow", "orange", "white"][Math.floor(Math.random()*4)];
+
+      document.body.appendChild(sparkle);
+
+      // remove sparkle after animation
+      setTimeout(() => sparkle.remove(), 3000);
+    }
+  }
+      // 🌸 Flower function
+    function createFlowers() {
+      const flowers = ["🌸","🌼","🌺","🌻","💮"];
+      for (let i = 0; i < 10; i++) {
+        let flower = document.createElement("div");
+        flower.className = "flower";
+        flower.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+        flower.style.left = Math.random() * window.innerWidth + "px";
+        flower.style.fontSize = (Math.random()*10 + 20) + "px";
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 4000);
+      }
+    }
+
+  // 🌟 Form submission par sparkles trigger
+  document.getElementById("chandaForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // form ka default submit roka (agar aap backend pe save kar rahe ho to yahan adjust karna)
+    createSparkles();
+    createFlowers();
+
+    // agar aap form data table me add kar rahe ho to uska code yahin chalega
+    // ↓ already aapke script.js me handle ho raha hai, so yeh sirf sparkle ke liye hai
+  });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
